@@ -92,8 +92,10 @@ cat >"$WG_DIR/wg0.conf" <<EOF
 Address = ${SERVER_IP}/24
 ListenPort = ${PORT}
 PrivateKey = ${SERVER_PRIV}
-# aabn firewall + NAT mens VPN'en koerer:
-PostUp = iptables -I INPUT -p udp --dport ${PORT} -j ACCEPT; iptables -A FORWARD -i wg0 -j ACCEPT; iptables -A FORWARD -o wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o ${NIC} -j MASQUERADE
+# aabn firewall + NAT mens VPN'en koerer.
+# VIGTIGT: -I FORWARD 1 (indsaet OEVERST) - Oracle's Ubuntu har en REJECT-regel oeverst i
+# FORWARD-kaeden. Bruger man -A (append) lander ACCEPT under REJECT, og al trafik afvises.
+PostUp = iptables -I INPUT -p udp --dport ${PORT} -j ACCEPT; iptables -I FORWARD 1 -i wg0 -j ACCEPT; iptables -I FORWARD 1 -o wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o ${NIC} -j MASQUERADE
 PostDown = iptables -D INPUT -p udp --dport ${PORT} -j ACCEPT; iptables -D FORWARD -i wg0 -j ACCEPT; iptables -D FORWARD -o wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o ${NIC} -j MASQUERADE
 EOF
 cat "$WG_DIR/_peers.tmp" >>"$WG_DIR/wg0.conf"

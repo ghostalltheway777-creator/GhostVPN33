@@ -1,0 +1,9 @@
+# Klient-profiler indeholder PRIVATE NOEGLER - maa ALDRIG i en offentlig repo
+*.conf
+*-QR.png
+server_ip.txt
+
+# Provisionerings-output / lokale hjaelpefiler
+*.ico
+*.vbs
+__pycache__/

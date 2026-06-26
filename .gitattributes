@@ -1,0 +1,2 @@
+# Shell-scripts skal ALTID have LF (Unix) linjeskift - ellers fejler curl|bash paa serveren
+*.sh text eol=lf
